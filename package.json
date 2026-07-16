@@ -1,0 +1,79 @@
+{
+  "name": "anime-source-mac",
+  "version": "0.1.0",
+  "description": "Local anime discovery and public-source research app",
+  "main": "main.js",
+  "author": "CJ-209493",
+  "license": "AGPL-3.0-only",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/CJ-209493/anime-source-macos.git"
+  },
+  "homepage": "https://github.com/CJ-209493/anime-source-macos",
+  "scripts": {
+    "start": "electron .",
+    "prepare:runtime": "./scripts/prepare-runtime.sh",
+    "build:mac": "./scripts/build-macos.sh",
+    "pack:dir": "electron-builder --mac dir --arm64"
+  },
+  "devDependencies": {
+    "electron": "43.1.1",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "local.animesource.navigator",
+    "productName": "Anime Source",
+    "asar": true,
+    "directories": {
+      "output": "dist-mac"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "renderer/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.entertainment",
+      "target": [
+        {
+          "target": "dir",
+          "arch": ["arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["arm64"]
+        }
+      ],
+      "identity": null,
+      "hardenedRuntime": false,
+      "gatekeeperAssess": false,
+      "icon": "build/icon.icns"
+    },
+    "extraResources": [
+      {
+        "from": "runtime/searxng",
+        "to": "runtime/searxng",
+        "filter": ["**/*", "!.git/**", "!.venv/**", "!tests/**", "!docs/**", "!node_modules/**"]
+      },
+      {
+        "from": "runtime/python-3.13",
+        "to": "runtime/python-3.13"
+      },
+      {
+        "from": "runtime/python-site",
+        "to": "runtime/python-site"
+      },
+      {
+        "from": "runtime/rsshub",
+        "to": "runtime/rsshub",
+        "filter": ["dist/**", "package.json"]
+      },
+      {
+        "from": "runtime/rsshub/node_modules",
+        "to": "runtime/rsshub/node_modules",
+        "filter": ["**/*"]
+      }
+    ]
+  }
+}

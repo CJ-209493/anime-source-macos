@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Anime Source</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark"><span></span><span></span><span></span></div>
+          <div><strong>Anime Source</strong><small>本地来源发现器</small></div>
+        </div>
+        <nav>
+          <button class="nav-item active" data-view="discover"><span>⌕</span> 聚合发现</button>
+          <button class="nav-item" data-view="calendar"><span>◫</span> 今日放送</button>
+          <button class="nav-item" data-view="about"><span>◎</span> 服务状态</button>
+        </nav>
+        <div class="sidebar-card">
+          <div class="eyebrow">LOCAL FIRST</div>
+          <p>搜索记录与抓取结果只在本机处理，不上传到额外服务器。</p>
+        </div>
+        <button id="openLogs" class="text-button">打开运行日志 ↗</button>
+      </aside>
+
+      <main>
+        <section id="discover" class="view active">
+          <header class="hero">
+            <div>
+              <div class="eyebrow">DISCOVER · VERIFY · FOLLOW</div>
+              <h1>从一个名字，找到它的公开来源。</h1>
+              <p>切换目录、元搜索、RSS 路由或网页解析；结果只指向来源页面。</p>
+            </div>
+            <div class="status-pill"><i id="globalDot"></i><span id="globalStatus">后端启动中</span></div>
+          </header>
+
+          <div class="search-panel">
+            <div class="method-tabs" role="tablist">
+              <button class="method active" data-method="bangumi">动画目录</button>
+              <button class="method" data-method="web">全网元搜索</button>
+              <button class="method" data-method="rss">RSSHub 路由</button>
+              <button class="method" data-method="inspect">网页解析</button>
+            </div>
+            <form id="searchForm">
+              <div class="input-row">
+                <div class="search-input-wrap">
+                  <span class="search-icon">⌕</span>
+                  <input id="queryInput" autocomplete="off" placeholder="输入动画名称，例如：葬送的芙莉莲" />
+                </div>
+                <button id="searchButton" type="submit" class="primary-button">开始查找</button>
+              </div>
+              <div class="form-hint" id="formHint">通过 Bangumi 动画目录匹配中文名、原名与别名。</div>
+            </form>
+          </div>
+
+          <div class="section-heading">
+            <div><span id="resultKicker">READY</span><h2 id="resultTitle">等待搜索</h2></div>
+            <div id="resultMeta" class="result-meta">选择一种调用方式开始</div>
+          </div>
+          <div id="results" class="results empty-state">
+            <div class="empty-illustration"><span></span><span></span><span></span></div>
+            <h3>四条检索路径，一个清晰结果页</h3>
+            <p>目录适合确认条目；元搜索适合找公开页面；RSS 适合追踪更新；网页解析适合整理站内链接。</p>
+          </div>
+        </section>
+
+        <section id="calendar" class="view">
+          <header class="page-header"><div><div class="eyebrow">BANGUMI CALENDAR</div><h1>每日放送</h1><p>按星期浏览近期播出的动画条目。</p></div><button id="refreshCalendar" class="secondary-button">刷新日历</button></header>
+          <div id="calendarGrid" class="calendar-grid"><div class="loading-card">正在加载 Bangumi 日历…</div></div>
+        </section>
+
+        <section id="about" class="view">
+          <header class="page-header"><div><div class="eyebrow">RUNTIME HEALTH</div><h1>服务状态</h1><p>应用内置服务均只监听本机回环地址。</p></div></header>
+          <div id="serviceCards" class="service-grid"></div>
+          <div class="notice-card"><strong>使用边界</strong><p>本工具用于公开网页发现、官方来源验证和授权内容订阅，不提供绕过登录、DRM、付费墙或访问控制的功能。</p></div>
+        </section>
+      </main>
+    </div>
+    <div id="toast" class="toast"></div>
+    <script src="renderer.js"></script>
+  </body>
+</html>
